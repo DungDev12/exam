@@ -1,0 +1,24 @@
+info:
+  name: Create Event
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{url}}/api/events"
+  body:
+    type: json
+    data: |-
+      {
+        "eventName": "Hội thao Giải Maraton Thành Phố",
+        "address": "TPHCM",
+        "availableSeats": 500
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

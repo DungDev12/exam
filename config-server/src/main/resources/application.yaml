@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:native}
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: ${CONFIG_SERVER_LOCATIONS:C:\Code\JB-IOC-PTHB260407\Microservices\app\app-config}
+        git:
+          uri: ${GIT_URI}
+          default-label: ${GIT_DEFAULT_LABEL:main}
+          search-paths: ${GIT_SEARCH_PATH:app-config}
+
+server:
+  port: ${SERVER_PORT:8888}

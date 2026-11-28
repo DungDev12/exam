@@ -1,0 +1,8 @@
+name: url
+variables:
+  - name: url
+    value: http://localhost:{{port}}
+    description: ""
+  - name: port
+    value: "8080"
+    description: ""

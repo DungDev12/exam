@@ -1,0 +1,30 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/event_db}
+    username: ${DB_USERNAME:tuandung}
+    password: ${DB_PASSWORD:TuanDung@1207}
+  kafka:
+    bootstrap-servers: ${KAFKA_HOST:localhost}:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        "[enable.idempotence]": true
+        "[spring.json.add.type.headers]": false
+
+    consumer:
+      group-id: event-service-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+
+      properties:
+        "[spring.json.use.type.headers]": false
+        "[spring.json.value.default.type]": com.booking.eventservice.kafka.event.BookingRequestedEvent
+server:
+  port: ${SERVER_PORT:3000}
